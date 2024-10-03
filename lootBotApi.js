@@ -1,8 +1,8 @@
 var fs = require('fs');
 var http = require('http');
 var https = require('https');
-var privateKey  = fs.readFileSync('/etc/ssl/fenixweb/fenixweb.key', 'utf8');
-var certificate = fs.readFileSync('/etc/ssl/fenixweb/fenixweb_nginx.crt', 'utf8');
+var privateKey  = fs.readFileSync('/etc/letsencrypt/live/fenixweb.net/privkey.pem', 'utf8');
+var certificate = fs.readFileSync('/etc/letsencrypt/live/fenixweb.net/fullchain.pem', 'utf8');
 var credentials = {key: privateKey, cert: certificate};
 
 var express = require('express');

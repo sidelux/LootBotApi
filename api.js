@@ -25,27 +25,27 @@ var dbConnection = mysql.createPool({
 
 const connection = {
 	end: dbConnection.end,
-	  query: function (q, fn) {
-		  const startTime = new Date()
-		  return dbConnection.query(q, function (err, res, fields) {
-			  const duration = new Date() - startTime
-			  if (duration > max_duration_query) console.log("QUERY", q, "EXECUTED IN", duration, "ms")
-			  fn(err, res, fields)
-		  })
-	  },
-	  queryAsync: async (str, values) => new Promise((resolve, reject) => {
-		  const startTime = new Date()
-		  dbConnection.query(str, function (err, res, fields) {
-			  const duration = new Date() - startTime
-			  if (duration > max_duration_query) console.log("SYNC QUERY", str, "EXECUTED IN", duration, "ms")
-			  if (err) {
-				  reject(err)
-			  } else {
-				  resolve(res)
-			  }
-		  })
-	  })
-  }
+	query: function (q, fn) {
+		const startTime = new Date()
+		return dbConnection.query(q, function (err, res, fields) {
+			const duration = new Date() - startTime
+			if (duration > max_duration_query) console.log("QUERY", q, "EXECUTED IN", duration, "ms")
+			fn(err, res, fields)
+		})
+	},
+	queryAsync: async (str, values) => new Promise((resolve, reject) => {
+		const startTime = new Date()
+		dbConnection.query(str, function (err, res, fields) {
+			const duration = new Date() - startTime
+			if (duration > max_duration_query) console.log("SYNC QUERY", str, "EXECUTED IN", duration, "ms")
+			if (err) {
+				reject(err)
+			} else {
+				resolve(res)
+			}
+		})
+	})
+}
 
 var api = express.Router();
 var json_response;
